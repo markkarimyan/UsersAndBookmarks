@@ -136,7 +136,7 @@ describe('App e2e', () => {
           .withBody(dto)
           .expectStatus(200)
           .expectBodyContains(dto.firstName)
-          .expectBodyContains(dto.email)
+          .expectBodyContains(dto.email);
       });
     });
   });
@@ -151,15 +151,15 @@ describe('App e2e', () => {
             Authorization: 'Bearer $S{userAt}',
           })
           .expectStatus(200)
-          .expectBody([])
-      })
+          .expectBody([]);
+      });
     });
 
     describe('Create bookmark', () => {
       const dto: CreateBookmarkDto = {
         title: 'First Bookmark',
-        link: 'https://www.youtube.com/watch?v=EvrmVlffQgI&t=424s'
-      }
+        link: 'https://www.youtube.com/watch?v=EvrmVlffQgI&t=424s',
+      };
       it('Should create bookmark', () => {
         return pactum
           .spec()
@@ -169,8 +169,8 @@ describe('App e2e', () => {
           })
           .withBody(dto)
           .expectStatus(201)
-          .stores('bookmarkId', 'id')
-      })
+          .stores('bookmarkId', 'id');
+      });
     });
 
     describe('Get bookmarks', () => {
@@ -182,8 +182,8 @@ describe('App e2e', () => {
             Authorization: 'Bearer $S{userAt}',
           })
           .expectStatus(200)
-          .expectJsonLength(1)
-      })
+          .expectJsonLength(1);
+      });
     });
 
     describe('Get bookmark by id', () => {
@@ -196,15 +196,17 @@ describe('App e2e', () => {
             Authorization: 'Bearer $S{userAt}',
           })
           .expectStatus(200)
-          .expectBodyContains('$S{bookmarkId}')
-      })
+          .expectBodyContains('$S{bookmarkId}');
+      });
     });
 
     describe('Edit bookmark by id', () => {
       const dto: EditBookmarkDto = {
-        title: 'Red Dead Redemption 2 | ♫ Relaxing ambient music compilation playlist',
-        description: 'A compilation of ambient/relaxing tracks from the game Red Dead Redemption 2'
-      }
+        title:
+          'Red Dead Redemption 2 | ♫ Relaxing ambient music compilation playlist',
+        description:
+          'A compilation of ambient/relaxing tracks from the game Red Dead Redemption 2',
+      };
 
       it('Should edit bookmark', () => {
         return pactum
@@ -217,8 +219,8 @@ describe('App e2e', () => {
           .withBody(dto)
           .expectStatus(200)
           .expectBodyContains(dto.title)
-          .expectBodyContains(dto.description)
-        })
+          .expectBodyContains(dto.description);
+      });
     });
 
     describe('Delete bookmark by id', () => {
@@ -230,19 +232,19 @@ describe('App e2e', () => {
           .withHeaders({
             Authorization: 'Bearer $S{userAt}',
           })
-          .expectStatus(204)
-        })
+          .expectStatus(204);
+      });
 
-        it('Should get empty bookmarks', () => {
-          return pactum
+      it('Should get empty bookmarks', () => {
+        return pactum
           .spec()
           .get('/bookmarks')
           .withHeaders({
             Authorization: 'Bearer $S{userAt}',
           })
           .expectStatus(200)
-          .expectJsonLength(0)
-        })
+          .expectJsonLength(0);
+      });
     });
   });
 });
